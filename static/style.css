@@ -21,9 +21,80 @@ body {
     background-color: var(--bg-color);
     color: var(--text-main);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     padding: 2rem;
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+.instruction-bar {
+    background-color: #f59e0b;
+    color: #000;
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem;
+    font-weight: bold;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.emergency-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
     height: 100vh;
+    background-color: rgba(239, 68, 68, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: flash-red 0.5s infinite alternate;
+}
+
+@keyframes flash-red {
+    from { background-color: rgba(239, 68, 68, 0.95); }
+    to { background-color: rgba(127, 29, 29, 0.95); }
+}
+
+.overlay-content {
+    background-color: #fff;
+    color: #000;
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    max-width: 500px;
+}
+
+.overlay-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.overlay-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.overlay-content button {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.overlay-content button:active {
+    transform: scale(0.95);
 }
 
 .container {
